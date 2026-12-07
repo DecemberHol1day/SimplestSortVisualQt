@@ -132,9 +132,9 @@ void generateNewData()
     //int *arr = createArray(SIZE, g.genMin, g.genMax, g.arrayType);
     //createListFromArray(g.head, arr)
     //Инициализация состояния g
-//    g.size     = SIZE;
-//    g.maxValue = findMax(g.head);
-//    if (g.maxValue < 1) g.maxValue = 1;
+    //    g.size     = SIZE;
+    //    g.maxValue = findMax(g.head);
+    //    if (g.maxValue < 1) g.maxValue = 1;
 }
 
 // ============================================================
