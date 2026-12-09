@@ -93,10 +93,17 @@ Node* createNode(int value)
 }
 
 // Подумайте, почему тут двойной указатель. Напришите ответ в комментариях кода
+//чтобы удалить обнулить указатель node, чтобы он не указывал на освобождённый участок
 void clearList(Node** head)
 {
     //Реализовать самостоятельно
-
+    struct Node* p = *head;
+    while (p) {
+        struct Node* next = p->next;
+        free(p);
+        p = next;
+    }
+    *head = NULL;
 
 }
 
@@ -104,6 +111,17 @@ void clearList(Node** head)
 void buildListFromArray(Node** head, int *mas, int size)
 {
     //????????????????????
+    clearList(head);
+    Node* lastNode = NULL;
+    for (int i = 0; i < size; i++) {
+        Node* newElement = createNode(mas[i]);
+        if (*head == NULL) {
+            *head = newElement;
+        } else {
+            lastNode->next = newElement;
+        }
+        lastNode = newElement;
+    };
 }
 
 
