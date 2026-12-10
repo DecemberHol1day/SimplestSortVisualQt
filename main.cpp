@@ -143,19 +143,15 @@ int findMax(Node* head)
 int * createArray(int size, int minVal, int maxVal, int type) {
     int *source = (int*)malloc(size * sizeof(int));
 
-        // Случайный порядок
-    if (type == 0) {
-        // Случайный порядок
+    if (type == 0) { // Случайный порядок
         for (int i = 0; i < size; i++) {
             source[i] = rand() % (maxVal - minVal + 1) + minVal;
         }
-    } else if (type == 1) {
-        // Обратный порядок (от большего к меньшему)
+    } else if (type == 1) { // Обратный порядок (от большего к меньшему)
         for (int i = 0; i < size; i++) {
             source[i] = maxVal - (i % (maxVal - minVal + 1));
         }
-    } else if (type == 2) {
-        // Почти отсортированный
+    } else if (type == 2) { // Почти отсортированный
         for (int i = 0; i < size; i++) {
             source[i] = minVal + (i % (maxVal - minVal + 1));
         }
@@ -168,7 +164,11 @@ int * createArray(int size, int minVal, int maxVal, int type) {
             source[j] = tmp;
         }
     }
-    const char *type_names[] = {"", "Random", "Reverse order", "Almost sorted"};
+        else if (type == 3) {
+            for (int i = 0; i < size; i++) {
+                source[i] = rand() % 4;
+        }
+    }
     return source;
 }
 
