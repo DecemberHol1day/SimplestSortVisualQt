@@ -163,10 +163,10 @@ int * createArray(int size, int minVal, int maxVal, int type) {
             source[i] = source[j];
             source[j] = tmp;
         }
-    }
-        else if (type == 3) {
-            for (int i = 0; i < size; i++) {
-                source[i] = rand() % 4;
+    } else if (type == 3) { // Мало уникальных
+        int step = (maxVal - minVal) / 2;
+        for (int i = 0; i < size; i++) {
+            source[i] = minVal + (rand() % 3) * ((maxVal - minVal) / 2);
         }
     }
     return source;
@@ -184,9 +184,9 @@ void generateNewData()
     buildListFromArray(&g.head, arr, SIZE);
     free(arr);
     //Инициализация состояния g
-        g.size     = SIZE;
-        g.maxValue = findMax(g.head);
-        if (g.maxValue < 1) g.maxValue = 1;
+    g.size     = SIZE;
+    g.maxValue = findMax(g.head);
+    if (g.maxValue < 1) g.maxValue = 1;
 
 }
 
@@ -290,22 +290,6 @@ bool stepBubble()
 
 bool simplestSort()
 {
-    /*
-     * void simplest_sort(int *mass, int size) {
-        if (mass == NULL || size < 2) return;         // Проверка/защита
-        int pos = 0;                                  // Текущая позиция
-        while (pos < size - 1) {                      // Пока не дошли до конца
-            if (mass[pos] > mass[pos + 1]) {          // Если порядок нарушен
-                int tmp = mass[pos];                  // Меняем местами
-                mass[pos] = mass[pos + 1];
-                mass[pos + 1] = tmp;
-                pos = 0;                              // Начинаем сначала
-            } else {
-                pos++;                                // Идём дальше
-            }
-        }
-    }
-*/
     if (!g.head || g.size < 2) return true;
 
     // --- PhaseMove: двигаем j ---
@@ -324,16 +308,10 @@ bool simplestSort()
         }
 
         // Конец прохода
-        g.pass++;
         g.innerStarted = false;
         g.jNode = nullptr;
         g.comparing1 = g.comparing2 = nullptr;
-
-        if (g.pass >= g.size - 1)
-            return true;
-
-        g.phase = PhaseMove;
-        return false;
+        return true;
     }
 
     // --- PhaseBlink обрабатывается в onTimer (просто мигаем) ---
@@ -347,10 +325,10 @@ bool simplestSort()
         if (g.jNode->value > g.jNode->next->value) {
             std::swap(g.jNode->value, g.jNode->next->value);
             g.swaps++;
+            g.jNode = g.head;
+        } else {
+            g.jNode = g.jNode->next;// Сдвигаем j дальше
         }
-
-        // Сдвигаем j дальше
-        g.jNode = g.jNode->next;
         g.comparing1 = g.comparing2 = nullptr;
         g.phase = PhaseMove;       // следующий тик покажет новое положение j
         return false;
@@ -456,7 +434,7 @@ public:
 
         comboAlgo = new QComboBox;
         comboAlgo->addItem("Bubble Sort");
-        comboAlgo->addItem("Your SORT!!!!!!");
+        comboAlgo->addItem("Simplest Sort");
 
 
 
@@ -651,7 +629,7 @@ private:
     void updateStats()
     {
         // что здесь объявляем????
-        const char* names[] = {"Bubble"};
+        const char* names[] = {"Bubble", "Simplest Sort"};
 
         statsLabel->setText(
             QString("[%1]   Сравнений: %2    Обменов: %3    Элементов: %4")
