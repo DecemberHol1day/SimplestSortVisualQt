@@ -138,7 +138,14 @@ int findMax(Node* head)
 //                     Генерация данных. Тут используем вашу функцию по генерации данных
 // ============================================================
 
-//int * crateArray(int size, int minVal, int maxVal, int type)
+int * createArray(int size, int minVal, int maxVal, int type) {
+    int *source = (int*)malloc(size * sizeof(int));
+    for (int i = 0; i < size; i++) {
+        source[i] = rand() % (maxVal - minVal + 1) + minVal;
+    }
+    return source;
+}
+
 
 
 
@@ -147,12 +154,13 @@ void generateNewData()
 {
     //Тут задается общее количество переменных. и генерируются данные
     const int SIZE = 16;
-    //int *arr = createArray(SIZE, g.genMin, g.genMax, g.arrayType);
-    //createListFromArray(g.head, arr)
+    int *arr = createArray(SIZE, g.genMin, g.genMax, g.arrayType);
+    buildListFromArray(&g.head, arr, SIZE);
     //Инициализация состояния g
-    //    g.size     = SIZE;
-    //    g.maxValue = findMax(g.head);
-    //    if (g.maxValue < 1) g.maxValue = 1;
+        g.size     = SIZE;
+        g.maxValue = findMax(g.head);
+        if (g.maxValue < 1) g.maxValue = 1;
+
 }
 
 // ============================================================
