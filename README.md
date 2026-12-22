@@ -67,9 +67,10 @@
 
 <img width="900" alt="screenshot 2 — процесс" src="docs/screen2.png" />
 
+<img width="900" alt="screenshot 2 — процесс" src="docs/screen3.png" />
 ### Завершение сортировки
 
-<img width="900" alt="screenshot 3 — завершение" src="docs/screen3.png" />
+<img width="900" alt="screenshot 3 — завершение" src="docs/screen4.png" />
 
 ---
 
