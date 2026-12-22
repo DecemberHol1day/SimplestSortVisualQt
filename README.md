@@ -26,12 +26,12 @@
 
 ---
 
-## Algorithm complexity
+## Сложность алгоритмов
 
-| Algorithm | Best | Average | Worst | Memory |
+| Алгоритм | Лучшее | Среднее | Худшее | Память |
 |---|---|---|---|---|
-| Bubble Sort | O(n) with early exit, else O(n²) | O(n²) | O(n²) | O(1) |
-| Selection Sort | O(n²) | O(n²) | O(n²) | O(1) |
+| Bubble Sort | O(n) с ранним выходом, иначе O(n²) | O(n²) | O(n²) | O(1) |
+| Simplest Sort | O(n) | O(n³) | O(n³) | O(1) |
 
 ---
 
