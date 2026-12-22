@@ -26,6 +26,15 @@
 
 ---
 
+## Algorithm complexity
+
+| Algorithm | Best | Average | Worst | Memory |
+|---|---|---|---|---|
+| Bubble Sort | O(n) with early exit, else O(n²) | O(n²) | O(n²) | O(1) |
+| Selection Sort | O(n²) | O(n²) | O(n²) | O(1) |
+
+---
+
 ## Генерация массива
 
 **Четыре типа заполнения:**
